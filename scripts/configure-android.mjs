@@ -103,13 +103,17 @@ public class MainActivity extends BridgeActivity {
   console.log('Patched MainActivity.java (hardware WebView + download handoff).');
 }
 
-// Clean white splash background matching TurboHub light theme
+// Clean white splash background & status bar matching TurboHub light theme
 if (fs.existsSync(stylesPath)) {
   let styles = fs.readFileSync(stylesPath, 'utf8');
   if (!styles.includes('android:statusBarColor')) {
     styles = styles.replace(
-      '</style>',
-      '        <item name="android:statusBarColor">#ffffff</item>\n        <item name="android:windowLightStatusBar">true</item>\n    </style>'
+      /(<style name="AppTheme"[^>]*>[\s\S]*?)(\s*<\/style>)/,
+      '$1\n        <item name="android:statusBarColor">#ffffff</item>\n        <item name="android:windowLightStatusBar">true</item>$2'
+    );
+    styles = styles.replace(
+      /(<style name="AppTheme\.NoActionBar"[^>]*>[\s\S]*?)(\s*<\/style>)/,
+      '$1\n        <item name="android:statusBarColor">#ffffff</item>\n        <item name="android:windowLightStatusBar">true</item>$2'
     );
     fs.writeFileSync(stylesPath, styles, 'utf8');
     console.log('Patched styles.xml (light status bar).');

@@ -21,6 +21,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
 
       - name: Setup Java 21 (Temurin)
         uses: actions/setup-java@v6
@@ -31,37 +32,54 @@ jobs:
       - name: Verify pre-installed Android SDK & accept licenses
         run: |
           SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$SDK_DIR" ]; then
+            echo "ERROR: Android SDK not found at $SDK_DIR" >&2
+            exit 1
+          fi
           echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
           if [ -d "$SDK_DIR/cmdline-tools/latest/bin" ]; then
             echo "$SDK_DIR/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-            yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+            set +o pipefail
+            yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+            SDK_STATUS="${PIPESTATUS[1]}"
+            set -o pipefail
+            if [ "$SDK_STATUS" -ne 0 ]; then
+              echo "ERROR: sdkmanager --licenses failed with status $SDK_STATUS" >&2
+              exit "$SDK_STATUS"
+            fi
           fi
           echo "Using Android SDK at: $SDK_DIR"
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Install dependencies (npm ci)
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify Capacitor packages
+        run: |
+          test -d node_modules/@capacitor/android || { echo "Missing node_modules/@capacitor/android" >&2; exit 1; }
+          test -d node_modules/@capacitor/core || { echo "Missing node_modules/@capacitor/core" >&2; exit 1; }
+          npx cap --version
 
       - name: Build offline ultra-fast web bundle (www/)
         run: npm run build:apk-web
 
-      - name: Install Capacitor & Android platform
-        run: npm install --no-save --legacy-peer-deps @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7
-
-      - name: Create Android project
+      - name: Ensure Android project exists
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
+          else
+            echo "Existing android/ project detected — keeping it intact."
           fi
           echo "sdk.dir=${ANDROID_HOME}" > android/local.properties
 
-      - name: Generate Android launcher icons from TurboHub icon
-        continue-on-error: true
+      - name: Generate Android launcher icons and splash screens
         run: |
-          if [ -f "resources/icon.png" ]; then
-            npm install --no-save --legacy-peer-deps @capacitor/assets@^3
-            npx @capacitor/assets generate --android --iconBackgroundColor "#01875f" --iconBackgroundColorDark "#01875f" --splashBackgroundColor "#ffffff" --splashBackgroundColorDark "#ffffff"
-          fi
+          npx --yes @capacitor/assets@4.0.0 generate \
+            --android \
+            --iconBackgroundColor "#01875f" \
+            --iconBackgroundColorDark "#01875f" \
+            --splashBackgroundColor "#ffffff" \
+            --splashBackgroundColorDark "#ffffff"
 
       - name: Apply hardware-accelerated WebView settings
         run: node scripts/configure-android.mjs
@@ -75,7 +93,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Rename APK output
+      - name: Prepare APK output
         run: |
           mkdir -p release-apk
           cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/TurboHub.apk

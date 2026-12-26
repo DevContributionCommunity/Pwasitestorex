@@ -11,8 +11,13 @@
     "lint": "node --check server.js"
   },
   "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11",
     "express": "^5.3.0",
     "jszip": "^3.10.2",
     "playwright-core": "^1.66.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
   }
 }

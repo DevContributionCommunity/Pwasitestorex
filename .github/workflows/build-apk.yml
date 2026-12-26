@@ -1,0 +1,95 @@
+name: Build TurboHub APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build offline ultra-fast web bundle (www/)
+        run: npm run build:apk-web
+
+      - name: Install Capacitor & Android platform
+        run: npm install --no-save @capacitor/core@^7 @capacitor/cli@^7 @capacitor/android@^7 @capacitor/assets@^3
+
+      - name: Create Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+
+      - name: Generate Android launcher icons from TurboHub icon
+        run: |
+          if [ -f "resources/icon.png" ]; then
+            npx @capacitor/assets generate --android --iconBackgroundColor "#01875f" --iconBackgroundColorDark "#01875f" --splashBackgroundColor "#ffffff" --splashBackgroundColorDark "#ffffff" || true
+          fi
+
+      - name: Apply hardware-accelerated WebView settings
+        run: node scripts/configure-android.mjs
+
+      - name: Sync web bundle into Android project
+        run: npx cap sync android
+
+      - name: Build Debug APK (ready to install on any Android phone)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK output
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/TurboHub.apk
+          ls -lh release-apk/TurboHub.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurboHub-APK
+          path: release-apk/TurboHub.apk
+          retention-days: 90
+          if-no-files-found: error
+
+      - name: Publish latest APK to GitHub Releases
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: TurboHub Android APK (Latest)
+          body: |
+            Automatically built offline-first **TurboHub** Android APK.
+            - All 123+ apps and 627 screenshots are bundled locally inside the APK for instant, smooth offline browsing.
+            - Hardware-accelerated WebView enabled for 60/120fps scrolling.
+            - Downloads and external sites open cleanly in Android browser / downloader.
+          files: release-apk/TurboHub.apk
+          make_latest: "true"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

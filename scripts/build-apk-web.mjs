@@ -24,6 +24,10 @@ html, body {
 .header, .topbar-link {
   padding-top: env(safe-area-inset-top, 0px);
 }
+.studio-view {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
 .detail-view, .installer-view, .app-shell {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
@@ -43,264 +47,6 @@ html, body {
   gap: 8px;
   flex-wrap: wrap;
 }
-/* Offline APK Add App Modal */
-.apk-add-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0;
-}
-.apk-add-overlay.open {
-  display: flex;
-}
-.apk-add-sheet {
-  width: 100%;
-  max-width: 520px;
-  max-height: 92vh;
-  background: #ffffff;
-  border-radius: 18px 18px 0 0;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-@media (min-width: 601px) {
-  .apk-add-overlay {
-    align-items: center;
-    padding: 16px;
-  }
-  .apk-add-sheet {
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    max-height: 86vh;
-  }
-}
-.apk-add-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.apk-add-title {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-.apk-add-close {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 20px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.apk-add-body {
-  padding: 14px 16px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.apk-field {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.apk-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text);
-}
-.apk-input {
-  width: 100%;
-  height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 13.5px;
-  font-weight: 500;
-  font-family: inherit;
-}
-.apk-input:focus {
-  outline: none;
-  background: #ffffff;
-  border-color: var(--accent);
-}
-.apk-cats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-.apk-cat-btn {
-  height: 34px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.apk-cat-btn.active {
-  background: #e6f4ef;
-  border-color: #01875f;
-  color: #01704f;
-}
-.apk-picker-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.apk-icon-preview {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: #01875f;
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-  font-weight: 800;
-  overflow: hidden;
-  flex-shrink: 0;
-  border: 1px solid var(--border);
-}
-.apk-icon-preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.apk-file-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-  overflow: hidden;
-}
-.apk-file-btn input[type="file"] {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.apk-swatches {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.apk-swatch {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  border: 2px solid transparent;
-  cursor: pointer;
-}
-.apk-swatch.active {
-  border-color: #16181a;
-  box-shadow: 0 0 0 2px #ffffff inset;
-}
-.apk-shots-row {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-.apk-shot-chip {
-  position: relative;
-  width: 64px;
-  height: 96px;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-  background: var(--surface);
-}
-.apk-shot-chip img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.apk-shot-chip button {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(15, 23, 42, 0.78);
-  color: #ffffff;
-  font-size: 13px;
-  line-height: 1;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-}
-.apk-add-foot {
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  gap: 8px;
-  flex-shrink: 0;
-}
-.apk-btn-cancel {
-  height: 42px;
-  padding: 0 16px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.apk-btn-save {
-  flex: 1;
-  height: 42px;
-  border-radius: 10px;
-  border: none;
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.apk-btn-save:disabled {
-  opacity: 0.6;
-}
-.apk-err {
-  font-size: 12px;
-  font-weight: 600;
-  color: #b91c1c;
-  display: none;
-}
 .apk-delete-btn {
   margin-left: 8px;
   height: 36px;
@@ -316,516 +62,703 @@ html, body {
   align-items: center;
   vertical-align: middle;
 }
-.apk-toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%) translateY(12px);
-  background: #16181a;
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 9px 16px;
-  border-radius: 10px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 160ms ease, transform 160ms ease;
-  z-index: 120;
-  white-space: nowrap;
-}
-.apk-toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
 </style>`;
 
-const APK_HOME_SCRIPT = `<script>
+// Replaces ONLY the backend Playwright initStudio() inside www/index.html,
+// keeping the EXACT original #studioView, #studioShotModal, and #studioSaveModal UI verbatim.
+const NATIVE_STUDIO_CONTROLLER = `// ============================================================================
+// Native Android Studio Controller (uses window.TurboStudio + IndexedDB)
+// ============================================================================
 window.__STATIC_APK__ = true;
-(function () {
-  var DB_NAME = 'turbohub_custom_apps_v1';
-  var STORE_NAME = 'apps';
-  var COLORS = ['#01875f', '#1d4ed8', '#7c3aed', '#0f172a', '#dc2626', '#d97706'];
-  var selectedCat = 'SITE';
-  var selectedColor = COLORS[0];
-  var pickedIcon = '';
-  var pickedShots = [];
-  var activeCustomId = null;
+(function initNativeStudio() {
+  const DB_NAME = "turbohub_custom_apps_v1";
+  const STORE_NAME = "apps";
+  const hasNative = () =>
+    typeof window.TurboStudio === "object" && window.TurboStudio !== null;
 
+  const openBtn = document.getElementById("openStudioBtn");
+  const view = document.getElementById("studioView");
+  const closeBtn = document.getElementById("studioCloseBtn");
+  const urlForm = document.getElementById("studioUrlForm");
+  const urlInput = document.getElementById("studioUrlInput");
+  const goBtn = document.getElementById("studioGoBtn");
+  const saveOpenBtn = document.getElementById("studioSaveOpenBtn");
+  const backBtn = document.getElementById("studioBackBtn");
+  const fwdBtn = document.getElementById("studioFwdBtn");
+  const reloadBtn = document.getElementById("studioReloadBtn");
+  const typeToggleBtn = document.getElementById("studioTypeToggleBtn");
+  const pageHostEl = document.getElementById("studioPageHost");
+  const phoneWrap = document.getElementById("studioPhoneWrap");
+  const progressEl = document.getElementById("studioProgress");
+  const flashEl = document.getElementById("studioFlash");
+  const placeholder = document.getElementById("studioPlaceholder");
+  const screenCanvas = document.getElementById("studioScreenImg");
+  const shotCountEl = document.getElementById("studioShotCount");
+  const filmstrip = document.getElementById("studioFilmstrip");
+  const shutterBtn = document.getElementById("studioShutterBtn");
+  const typeBar = document.getElementById("studioTypeBar");
+  const typeInput = document.getElementById("studioTypeInput");
+  const toastEl = document.getElementById("studioToast");
+  const shotModal = document.getElementById("studioShotModal");
+  const shotModalImg = document.getElementById("studioShotModalImg");
+  const shotClose = document.getElementById("studioShotClose");
+  const shotPrev = document.getElementById("studioShotPrev");
+  const shotNext = document.getElementById("studioShotNext");
+  const shotBadge = document.getElementById("studioShotBadge");
+  const shotDelBtn = document.getElementById("studioShotDelBtn");
+  const saveModal = document.getElementById("studioSaveModal");
+  const saveForm = document.getElementById("studioSaveForm");
+  const saveCloseBtn = document.getElementById("studioSaveCloseBtn");
+  const saveCancelBtn = document.getElementById("studioSaveCancelBtn");
+  const savePreview = document.getElementById("studioSavePreview");
+  const saveNameInput = document.getElementById("studioSaveName");
+  const saveCatSelect = document.getElementById("studioSaveCategory");
+  const saveTypeSelect = document.getElementById("studioSaveType");
+  const saveSubmitBtn = document.getElementById("studioSaveSubmitBtn");
+
+  let pageLoaded = false;
+  let pageUrl = "";
+  let pageTitle = "";
+  let canGoBack = false;
+  let canGoForward = false;
+  let shots = [];
+  let previewShotIdx = 0;
+  let toastTimer = null;
+  let boundsRaf = 0;
+  let fallbackFrame = null;
+  let activeCustomId = null;
+
+  // --- IndexedDB persistence for saved custom apps ---
   function openDb() {
-    return new Promise(function (resolve, reject) {
+    return new Promise((resolve, reject) => {
       if (!window.indexedDB) {
-        reject(new Error('IndexedDB unavailable'));
+        reject(new Error("IndexedDB unavailable"));
         return;
       }
-      var req = window.indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = function (e) {
-        var db = e.target.result;
+      const req = window.indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
         if (!db.objectStoreNames.contains(STORE_NAME)) {
-          db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          db.createObjectStore(STORE_NAME, { keyPath: "id" });
         }
       };
-      req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { reject(req.error); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
     });
   }
 
   function dbGetAll() {
-    return openDb().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var tx = db.transaction(STORE_NAME, 'readonly');
-        var req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = function () { resolve(req.result || []); };
-        req.onerror = function () { reject(req.error); };
+    return openDb()
+      .then(
+        db =>
+          new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const req = tx.objectStore(STORE_NAME).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          })
+      )
+      .catch(() => {
+        try {
+          return JSON.parse(localStorage.getItem(DB_NAME) || "[]");
+        } catch {
+          return [];
+        }
       });
-    }).catch(function () {
-      try {
-        return JSON.parse(localStorage.getItem(DB_NAME) || '[]');
-      } catch (e) {
-        return [];
-      }
-    });
   }
 
-  function dbPut(record) {
-    return openDb().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(record);
-        tx.oncomplete = function () { resolve(); };
-        tx.onerror = function () { reject(tx.error); };
+  function dbPut(rec) {
+    return openDb()
+      .then(
+        db =>
+          new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).put(rec);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          })
+      )
+      .catch(() => {
+        let list = [];
+        try {
+          list = JSON.parse(localStorage.getItem(DB_NAME) || "[]");
+        } catch {}
+        list = list.filter(x => x.id !== rec.id);
+        list.push(rec);
+        localStorage.setItem(DB_NAME, JSON.stringify(list));
       });
-    }).catch(function () {
-      var list = [];
-      try { list = JSON.parse(localStorage.getItem(DB_NAME) || '[]'); } catch (e) {}
-      list = list.filter(function (x) { return x.id !== record.id; });
-      list.push(record);
-      localStorage.setItem(DB_NAME, JSON.stringify(list));
-    });
   }
 
   function dbDelete(id) {
-    return openDb().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        var tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = function () { resolve(); };
-        tx.onerror = function () { reject(tx.error); };
+    return openDb()
+      .then(
+        db =>
+          new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            tx.objectStore(STORE_NAME).delete(id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          })
+      )
+      .catch(() => {
+        try {
+          const list = JSON.parse(localStorage.getItem(DB_NAME) || "[]");
+          localStorage.setItem(
+            DB_NAME,
+            JSON.stringify(list.filter(x => x.id !== id))
+          );
+        } catch {}
       });
-    }).catch(function () {
-      try {
-        var list = JSON.parse(localStorage.getItem(DB_NAME) || '[]');
-        localStorage.setItem(DB_NAME, JSON.stringify(list.filter(function (x) { return x.id !== id; })));
-      } catch (e) {}
-    });
-  }
-
-  function showToast(msg) {
-    var t = document.getElementById('apkToast');
-    if (!t) {
-      t = document.createElement('div');
-      t.id = 'apkToast';
-      t.className = 'apk-toast';
-      document.body.appendChild(t);
-    }
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(t._timer);
-    t._timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
-  }
-
-  function compressImage(file, maxDim, quality) {
-    return new Promise(function (resolve, reject) {
-      var reader = new FileReader();
-      reader.onload = function () {
-        var img = new Image();
-        img.onload = function () {
-          var w = img.width;
-          var h = img.height;
-          if (w > maxDim || h > maxDim) {
-            var ratio = Math.min(maxDim / w, maxDim / h);
-            w = Math.max(1, Math.round(w * ratio));
-            h = Math.max(1, Math.round(h * ratio));
-          }
-          var canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          var ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.onerror = reject;
-        img.src = reader.result;
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function normalizeUrl(raw) {
-    var s = String(raw || '').trim();
-    if (!s) return '';
-    if (!/^https?:\\/\\//i.test(s)) s = 'https://' + s;
-    try {
-      var u = new URL(s);
-      if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
-      return u.toString();
-    } catch (e) {
-      return '';
-    }
   }
 
   function recordToItem(rec) {
-    var letters = (rec.name || 'AP').replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'AP';
-    var shots = Array.isArray(rec.shots) ? rec.shots : [];
-    var actionLabel = rec.filterKey === 'APK'
-      ? 'Download APK'
-      : rec.filterKey === 'MP4'
-      ? 'Open Video'
-      : 'Open ' + rec.name;
+    const letters =
+      (rec.name || "AP").replace(/[^a-zA-Z0-9]/g, "").slice(0, 2).toUpperCase() ||
+      "AP";
+    const shotList = Array.isArray(rec.shots) ? rec.shots : [];
     return {
       id: rec.id,
       name: rec.name,
-      subtitle: rec.subtitle || (rec.filterKey === 'APK' ? 'Android App' : rec.filterKey === 'PWA' ? 'Web App · PWA' : rec.filterKey === 'MP4' ? 'Video' : 'Web App'),
-      filterKey: rec.filterKey || 'SITE',
-      icon: rec.icon || (shots[0] || ''),
-      iconClass: '',
+      subtitle: rec.subtitle || (rec.filterKey === "PWA" ? "Web App · PWA" : "Web App"),
+      filterKey: rec.filterKey || "SITE",
+      icon: rec.icon || shotList[0] || "",
+      iconClass: rec.icon ? "" : "icon-site-shot",
       fallback: letters,
-      color: rec.color || '#01875f',
+      color: rec.color || "#01875f",
       isPwa: false,
       isCustom: true,
-      isVideo: false,
-      actionLabel: actionLabel,
+      actionLabel: "Open " + rec.name,
       url: rec.url,
-      shots: shots.map(function (src, i) {
-        return { type: 'img', src: src, alt: rec.name + ' screenshot ' + (i + 1) };
-      })
+      shots: shotList.map((src, i) => ({
+        type: "img",
+        src,
+        alt: rec.name + " screenshot " + (i + 1),
+      })),
     };
   }
 
-  // Inject Add App modal once
-  var overlay = document.createElement('div');
-  overlay.className = 'apk-add-overlay';
-  overlay.id = 'apkAddModal';
-  overlay.innerHTML =
-    '<div class="apk-add-sheet" role="dialog" aria-modal="true" aria-label="Add App">' +
-      '<div class="apk-add-head">' +
-        '<span class="apk-add-title">Add App</span>' +
-        '<button type="button" class="apk-add-close" id="apkAddClose" aria-label="Close">×</button>' +
-      '</div>' +
-      '<form id="apkAddForm" style="display:flex;flex-direction:column;min-height:0;flex:1;">' +
-        '<div class="apk-add-body">' +
-          '<div class="apk-field">' +
-            '<label class="apk-label" for="apkAppName">App Name</label>' +
-            '<input id="apkAppName" class="apk-input" type="text" placeholder="e.g. My App" required maxlength="60">' +
-          '</div>' +
-          '<div class="apk-field">' +
-            '<label class="apk-label" for="apkAppUrl">Link / URL</label>' +
-            '<input id="apkAppUrl" class="apk-input" type="text" inputmode="url" placeholder="https://example.com" required>' +
-          '</div>' +
-          '<div class="apk-field">' +
-            '<span class="apk-label">Category</span>' +
-            '<div class="apk-cats" id="apkCatRow">' +
-              '<button type="button" class="apk-cat-btn active" data-cat="SITE">Sites</button>' +
-              '<button type="button" class="apk-cat-btn" data-cat="PWA">PWA</button>' +
-              '<button type="button" class="apk-cat-btn" data-cat="APK">Apps</button>' +
-              '<button type="button" class="apk-cat-btn" data-cat="MP4">Video</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="apk-field">' +
-            '<label class="apk-label" for="apkAppSub">Subtitle (optional)</label>' +
-            '<input id="apkAppSub" class="apk-input" type="text" placeholder="e.g. Utility, Streaming, Education" maxlength="60">' +
-          '</div>' +
-          '<div class="apk-field">' +
-            '<span class="apk-label">Icon (optional)</span>' +
-            '<div class="apk-picker-row">' +
-              '<div class="apk-icon-preview" id="apkIconPreview">AP</div>' +
-              '<label class="apk-file-btn">Pick Icon<input type="file" id="apkIconFile" accept="image/*"></label>' +
-            '</div>' +
-          '</div>' +
-          '<div class="apk-field">' +
-            '<span class="apk-label">Color</span>' +
-            '<div class="apk-swatches" id="apkSwatches">' +
-              COLORS.map(function (c, i) {
-                return '<button type="button" class="apk-swatch' + (i === 0 ? ' active' : '') + '" data-color="' + c + '" style="background:' + c + '" aria-label="Color"></button>';
-              }).join('') +
-            '</div>' +
-          '</div>' +
-          '<div class="apk-field">' +
-            '<span class="apk-label">Screenshots (optional)</span>' +
-            '<div class="apk-picker-row">' +
-              '<label class="apk-file-btn">Add Screenshots<input type="file" id="apkShotsFile" accept="image/*" multiple></label>' +
-            '</div>' +
-            '<div class="apk-shots-row" id="apkShotsRow"></div>' +
-          '</div>' +
-          '<p class="apk-err" id="apkAddErr"></p>' +
-        '</div>' +
-        '<div class="apk-add-foot">' +
-          '<button type="button" class="apk-btn-cancel" id="apkAddCancel">Cancel</button>' +
-          '<button type="submit" class="apk-btn-save" id="apkAddSave">Save App</button>' +
-        '</div>' +
-      '</form>' +
-    '</div>';
-  document.body.appendChild(overlay);
-
-  var form = document.getElementById('apkAddForm');
-  var nameInput = document.getElementById('apkAppName');
-  var urlInput = document.getElementById('apkAppUrl');
-  var subInput = document.getElementById('apkAppSub');
-  var iconPreview = document.getElementById('apkIconPreview');
-  var iconFile = document.getElementById('apkIconFile');
-  var shotsFile = document.getElementById('apkShotsFile');
-  var shotsRow = document.getElementById('apkShotsRow');
-  var errEl = document.getElementById('apkAddErr');
-  var saveBtn = document.getElementById('apkAddSave');
-
-  function updateIconPreview() {
-    if (pickedIcon) {
-      iconPreview.innerHTML = '<img src="' + pickedIcon + '" alt="Icon">';
-    } else {
-      var letters = (nameInput.value || 'AP').replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'AP';
-      iconPreview.style.background = selectedColor;
-      iconPreview.textContent = letters;
-    }
-  }
-
-  function renderPickedShots() {
-    shotsRow.innerHTML = '';
-    pickedShots.forEach(function (src, idx) {
-      var chip = document.createElement('div');
-      chip.className = 'apk-shot-chip';
-      var img = document.createElement('img');
-      img.src = src;
-      img.alt = 'Screenshot ' + (idx + 1);
-      var rm = document.createElement('button');
-      rm.type = 'button';
-      rm.textContent = '×';
-      rm.setAttribute('aria-label', 'Remove screenshot');
-      rm.addEventListener('click', function () {
-        pickedShots.splice(idx, 1);
-        renderPickedShots();
-      });
-      chip.append(img, rm);
-      shotsRow.appendChild(chip);
-    });
-  }
-
-  function openAddModal() {
-    errEl.style.display = 'none';
-    form.reset();
-    pickedIcon = '';
-    pickedShots = [];
-    selectedCat = 'SITE';
-    selectedColor = COLORS[0];
-    document.querySelectorAll('#apkCatRow .apk-cat-btn').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-cat') === 'SITE');
-    });
-    document.querySelectorAll('#apkSwatches .apk-swatch').forEach(function (b, i) {
-      b.classList.toggle('active', i === 0);
-    });
-    updateIconPreview();
-    renderPickedShots();
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeAddModal() {
-    overlay.classList.remove('open');
-    var dv = document.getElementById('detailView');
-    if (!dv || !dv.classList.contains('open')) {
-      document.body.style.overflow = '';
-    }
-  }
-
-  // Hijack #openStudioBtn in capture phase so backend Playwright studio never opens in APK
-  var addBtn = document.getElementById('openStudioBtn');
-  if (addBtn) {
-    addBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      openAddModal();
-    }, true);
-  }
-
-  document.getElementById('apkAddClose').addEventListener('click', closeAddModal);
-  document.getElementById('apkAddCancel').addEventListener('click', closeAddModal);
-  overlay.addEventListener('click', function (e) {
-    if (e.target === overlay) closeAddModal();
-  });
-
-  nameInput.addEventListener('input', updateIconPreview);
-
-  document.getElementById('apkCatRow').addEventListener('click', function (e) {
-    var btn = e.target.closest('.apk-cat-btn');
-    if (!btn) return;
-    selectedCat = btn.getAttribute('data-cat') || 'SITE';
-    document.querySelectorAll('#apkCatRow .apk-cat-btn').forEach(function (b) {
-      b.classList.toggle('active', b === btn);
-    });
-  });
-
-  document.getElementById('apkSwatches').addEventListener('click', function (e) {
-    var btn = e.target.closest('.apk-swatch');
-    if (!btn) return;
-    selectedColor = btn.getAttribute('data-color') || COLORS[0];
-    document.querySelectorAll('#apkSwatches .apk-swatch').forEach(function (b) {
-      b.classList.toggle('active', b === btn);
-    });
-    updateIconPreview();
-  });
-
-  iconFile.addEventListener('change', function () {
-    var f = iconFile.files && iconFile.files[0];
-    if (!f) return;
-    compressImage(f, 256, 0.85).then(function (dataUrl) {
-      pickedIcon = dataUrl;
-      updateIconPreview();
-    }).catch(function () {
-      showToast('Could not read icon image');
-    });
-  });
-
-  shotsFile.addEventListener('change', function () {
-    var files = Array.from(shotsFile.files || []).slice(0, 10 - pickedShots.length);
-    if (!files.length) return;
-    Promise.all(files.map(function (f) { return compressImage(f, 720, 0.78); }))
-      .then(function (urls) {
-        pickedShots = pickedShots.concat(urls);
-        renderPickedShots();
-      })
-      .catch(function () {
-        showToast('Could not read screenshot');
-      });
-  });
-
-  // Add Delete button inside Detail View for custom apps only
-  var delBtn = document.createElement('button');
-  delBtn.type = 'button';
-  delBtn.id = 'apkDeleteCustomBtn';
-  delBtn.className = 'apk-delete-btn';
-  delBtn.textContent = 'Delete';
-  delBtn.style.display = 'none';
-  if (typeof detailAction !== 'undefined' && detailAction && detailAction.parentElement) {
+  // Detail View Delete button for custom saved apps
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.id = "apkDeleteCustomBtn";
+  delBtn.className = "apk-delete-btn";
+  delBtn.textContent = "Delete";
+  delBtn.style.display = "none";
+  if (typeof detailAction !== "undefined" && detailAction && detailAction.parentElement) {
     detailAction.parentElement.appendChild(delBtn);
   }
-
-  delBtn.addEventListener('click', function () {
+  delBtn.addEventListener("click", () => {
     if (!activeCustomId) return;
-    var idToRemove = activeCustomId;
-    dbDelete(idToRemove).then(function () {
-      var idx = ITEMS.findIndex(function (x) { return x.id === idToRemove; });
+    const removeId = activeCustomId;
+    dbDelete(removeId).then(() => {
+      const idx = ITEMS.findIndex(x => x.id === removeId);
       if (idx >= 0) ITEMS.splice(idx, 1);
       activeCustomId = null;
-      delBtn.style.display = 'none';
-      if (typeof closeDetail === 'function') closeDetail();
-      if (typeof render === 'function') render();
-      showToast('App removed');
+      delBtn.style.display = "none";
+      if (typeof closeDetail === "function") closeDetail();
+      if (typeof render === "function") render();
+      showToast("App removed");
     });
   });
 
-  // Wrap openDetail so Delete button shows strictly for custom apps
-  if (typeof window.openDetail === 'function') {
-    var origOpenDetail = window.openDetail;
+  if (typeof window.openDetail === "function") {
+    const origOpenDetail = window.openDetail;
     window.openDetail = function (item) {
       if (item && item.isCustom) {
         activeCustomId = item.id;
-        delBtn.style.display = 'inline-flex';
+        delBtn.style.display = "inline-flex";
       } else {
         activeCustomId = null;
-        delBtn.style.display = 'none';
+        delBtn.style.display = "none";
       }
       return origOpenDetail(item);
     };
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = nameInput.value.trim();
-    var url = normalizeUrl(urlInput.value);
-    if (!name) {
-      errEl.textContent = 'Enter an app name.';
-      errEl.style.display = 'block';
+  // --- Helpers ---
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  }
+
+  function normalizeUrl(raw) {
+    let s = String(raw || "").trim();
+    if (!s) return "";
+    if (!/^https?:\\/\\//i.test(s)) s = "https://" + s;
+    try {
+      const u = new URL(s);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+      return u.toString();
+    } catch {
+      return "";
+    }
+  }
+
+  function hostLabel(u) {
+    try {
+      return new URL(u).hostname.replace(/^www\\./, "");
+    } catch {
+      return u || "Ready";
+    }
+  }
+
+  function lockFullViewportHeight() {
+    const h = window.innerHeight || 740;
+    if (h >= 420) view.style.setProperty("--studio-full-h", h + "px");
+  }
+
+  function setControlsEnabled(enabled) {
+    backBtn.disabled = !enabled || (hasNative() ? !canGoBack : false);
+    fwdBtn.disabled = !enabled || (hasNative() ? !canGoForward : false);
+    reloadBtn.disabled = !enabled;
+    typeToggleBtn.disabled = !enabled;
+    shutterBtn.disabled = !enabled;
+  }
+
+  function syncNativeBounds() {
+    if (!hasNative() || !view.classList.contains("open") || !pageLoaded) return;
+    if (shotModal.classList.contains("open") || saveModal.classList.contains("open")) return;
+    const r = phoneWrap.getBoundingClientRect();
+    if (r.width > 40 && r.height > 40) {
+      window.TurboStudio.setBounds(r.left, r.top, r.width, r.height, window.innerWidth || 390);
+    }
+  }
+
+  function scheduleBoundsSync() {
+    cancelAnimationFrame(boundsRaf);
+    boundsRaf = requestAnimationFrame(syncNativeBounds);
+  }
+
+  function setNativeVisible(visible) {
+    if (!hasNative()) return;
+    window.TurboStudio.setVisible(Boolean(visible && pageLoaded && view.classList.contains("open")));
+    if (visible) scheduleBoundsSync();
+  }
+
+  function renderFilmstrip() {
+    shotCountEl.textContent = String(shots.length);
+    saveOpenBtn.disabled = shots.length === 0;
+    filmstrip.innerHTML = "";
+    if (!shots.length) {
+      const empty = document.createElement("span");
+      empty.className = "studio-strip-empty";
+      empty.textContent = "#1, #2…";
+      filmstrip.appendChild(empty);
       return;
     }
-    if (!url) {
-      errEl.textContent = 'Enter a valid http:// or https:// URL.';
-      errEl.style.display = 'block';
-      return;
-    }
-    errEl.style.display = 'none';
-    saveBtn.disabled = true;
-    saveBtn.textContent = 'Saving...';
-
-    var rec = {
-      id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-      name: name,
-      url: url,
-      subtitle: subInput.value.trim(),
-      filterKey: selectedCat,
-      icon: pickedIcon,
-      color: selectedColor,
-      shots: pickedShots.slice(),
-      createdAt: Date.now()
-    };
-
-    dbPut(rec).then(function () {
-      var item = recordToItem(rec);
-      ITEMS.unshift(item);
-      if (typeof render === 'function') render();
-      closeAddModal();
-      showToast(name + ' added!');
-    }).catch(function () {
-      errEl.textContent = 'Could not save app on this device.';
-      errEl.style.display = 'block';
-    }).finally(function () {
-      saveBtn.disabled = false;
-      saveBtn.textContent = 'Save App';
+    shots.forEach((shot, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "studio-thumb";
+      btn.setAttribute("aria-label", "Preview shot " + (i + 1));
+      const img = document.createElement("img");
+      img.src = shot.url;
+      img.alt = "Shot " + (i + 1);
+      const badge = document.createElement("span");
+      badge.className = "studio-thumb-num";
+      badge.textContent = String(i + 1);
+      btn.append(img, badge);
+      btn.addEventListener("click", () => openShotModal(i));
+      filmstrip.appendChild(btn);
     });
+    filmstrip.scrollTop = filmstrip.scrollHeight;
+  }
+
+  function flashShutter() {
+    flashEl.classList.remove("active");
+    void flashEl.offsetWidth;
+    flashEl.classList.add("active");
+    setTimeout(() => flashEl.classList.remove("active"), 180);
+  }
+
+  // --- Native Android callbacks ---
+  window.__onNativeStudioState = function (st) {
+    if (!st) return;
+    if (st.url) {
+      pageUrl = st.url;
+      if (document.activeElement !== urlInput) urlInput.value = st.url;
+      pageHostEl.textContent = hostLabel(st.url);
+    }
+    if (st.title) pageTitle = st.title;
+    canGoBack = Boolean(st.canGoBack);
+    canGoForward = Boolean(st.canGoForward);
+    if (st.loading) {
+      progressEl.classList.add("active");
+    } else {
+      progressEl.classList.remove("active");
+    }
+    setControlsEnabled(pageLoaded);
+  };
+
+  window.__onNativeStudioShot = function (dataUrl, shotUrl, shotTitle) {
+    shutterBtn.disabled = false;
+    if (!dataUrl) return;
+    if (shotUrl) pageUrl = shotUrl;
+    if (shotTitle) pageTitle = shotTitle;
+    shots.push({
+      id: "s" + Date.now() + Math.random().toString(36).slice(2, 5),
+      url: dataUrl,
+      pageUrl: pageUrl,
+    });
+    renderFilmstrip();
+    showToast("Shot #" + shots.length + " saved");
+  };
+
+  window.__onNativeStudioShotError = function (msg) {
+    shutterBtn.disabled = false;
+    showToast(msg || "Capture failed");
+  };
+
+  // --- Studio Open / Close / Navigate ---
+  function resetStudioState() {
+    pageLoaded = false;
+    pageUrl = "";
+    pageTitle = "";
+    canGoBack = false;
+    canGoForward = false;
+    shots = [];
+    urlInput.value = "";
+    pageHostEl.textContent = "Ready";
+    placeholder.style.display = "";
+    screenCanvas.style.display = "none";
+    screenCanvas.style.opacity = "0";
+    progressEl.classList.remove("active");
+    typeBar.classList.remove("open");
+    if (fallbackFrame) {
+      fallbackFrame.remove();
+      fallbackFrame = null;
+    }
+    setControlsEnabled(false);
+    renderFilmstrip();
+  }
+
+  function openStudio() {
+    lockFullViewportHeight();
+    resetStudioState();
+    view.classList.add("open");
+    document.body.style.overflow = "hidden";
+    scheduleBoundsSync();
+    setTimeout(() => urlInput.focus(), 120);
+  }
+
+  function closeStudio() {
+    typeBar.classList.remove("open");
+    shotModal.classList.remove("open");
+    saveModal.classList.remove("open");
+    if (hasNative()) window.TurboStudio.close();
+    if (fallbackFrame) {
+      fallbackFrame.remove();
+      fallbackFrame = null;
+    }
+    view.classList.remove("open");
+    document.body.style.overflow = "";
+    pageLoaded = false;
+  }
+
+  function navigateToUrl(raw) {
+    const url = normalizeUrl(raw);
+    if (!url) {
+      showToast("Enter a valid URL (e.g. example.com)");
+      return;
+    }
+    urlInput.blur();
+    pageUrl = url;
+    pageHostEl.textContent = hostLabel(url);
+    placeholder.style.display = "none";
+    progressEl.classList.add("active");
+    pageLoaded = true;
+    setControlsEnabled(true);
+
+    if (hasNative()) {
+      const r = phoneWrap.getBoundingClientRect();
+      window.TurboStudio.open(
+        url,
+        r.left,
+        r.top,
+        Math.max(200, r.width),
+        Math.max(300, r.height),
+        window.innerWidth || 390
+      );
+      setTimeout(syncNativeBounds, 80);
+    } else {
+      // Browser fallback only (when previewing www/ outside Android APK)
+      if (!fallbackFrame) {
+        fallbackFrame = document.createElement("iframe");
+        fallbackFrame.style.cssText =
+          "position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;background:#fff;";
+        fallbackFrame.setAttribute("referrerpolicy", "no-referrer");
+        phoneWrap.appendChild(fallbackFrame);
+      }
+      fallbackFrame.src = url;
+      setTimeout(() => progressEl.classList.remove("active"), 700);
+    }
+  }
+
+  openBtn.addEventListener("click", openStudio);
+  closeBtn.addEventListener("click", closeStudio);
+
+  urlForm.addEventListener("submit", e => {
+    e.preventDefault();
+    navigateToUrl(urlInput.value);
   });
 
-  // Load saved custom apps right on launch
-  dbGetAll().then(function (rows) {
+  backBtn.addEventListener("click", () => {
+    if (hasNative()) window.TurboStudio.goBack();
+  });
+
+  fwdBtn.addEventListener("click", () => {
+    if (hasNative()) window.TurboStudio.goForward();
+  });
+
+  reloadBtn.addEventListener("click", () => {
+    if (hasNative()) {
+      progressEl.classList.add("active");
+      window.TurboStudio.reload();
+    } else if (fallbackFrame && pageUrl) {
+      fallbackFrame.src = pageUrl;
+    }
+  });
+
+  typeToggleBtn.addEventListener("click", () => {
+    typeBar.classList.toggle("open");
+    if (typeBar.classList.contains("open")) {
+      setTimeout(() => typeInput.focus(), 60);
+    }
+    scheduleBoundsSync();
+  });
+
+  typeBar.addEventListener("submit", e => {
+    e.preventDefault();
+    const txt = typeInput.value;
+    if (!txt) return;
+    if (hasNative()) {
+      window.TurboStudio.injectText(txt);
+      showToast("Sent to page");
+    }
+    typeInput.value = "";
+    typeBar.classList.remove("open");
+    scheduleBoundsSync();
+  });
+
+  shutterBtn.addEventListener("click", () => {
+    if (!pageLoaded) return;
+    flashShutter();
+    if (hasNative()) {
+      shutterBtn.disabled = true;
+      window.TurboStudio.captureShot();
+    } else {
+      showToast("Screenshot capture runs inside the Android APK");
+    }
+  });
+
+  // --- Shot Preview Modal ---
+  function openShotModal(idx) {
+    if (!shots.length) return;
+    previewShotIdx = (idx + shots.length) % shots.length;
+    const shot = shots[previewShotIdx];
+    shotModalImg.src = shot.url;
+    shotBadge.textContent = "#" + (previewShotIdx + 1) + " / " + shots.length;
+    shotPrev.style.display = shots.length > 1 ? "grid" : "none";
+    shotNext.style.display = shots.length > 1 ? "grid" : "none";
+    setNativeVisible(false);
+    shotModal.classList.add("open");
+  }
+
+  function closeShotModal() {
+    shotModal.classList.remove("open");
+    shotModalImg.src = "";
+    setNativeVisible(true);
+  }
+
+  shotClose.addEventListener("click", closeShotModal);
+  shotPrev.addEventListener("click", e => {
+    e.stopPropagation();
+    openShotModal(previewShotIdx - 1);
+  });
+  shotNext.addEventListener("click", e => {
+    e.stopPropagation();
+    openShotModal(previewShotIdx + 1);
+  });
+  shotModal.addEventListener("click", e => {
+    if (e.target === shotModal) closeShotModal();
+  });
+  shotDelBtn.addEventListener("click", () => {
+    if (!shots.length) return;
+    shots.splice(previewShotIdx, 1);
+    renderFilmstrip();
+    if (!shots.length) {
+      closeShotModal();
+    } else {
+      openShotModal(Math.min(previewShotIdx, shots.length - 1));
+    }
+  });
+
+  // --- Save Modal (saves permanently to IndexedDB) ---
+  function openSaveModal() {
+    if (!shots.length) return;
+    savePreview.innerHTML = "";
+    shots.forEach((shot, i) => {
+      const wrap = document.createElement("div");
+      wrap.className = "studio-thumb";
+      const img = document.createElement("img");
+      img.src = shot.url;
+      img.alt = "Shot " + (i + 1);
+      const badge = document.createElement("span");
+      badge.className = "studio-thumb-num";
+      badge.textContent = String(i + 1);
+      wrap.append(img, badge);
+      savePreview.appendChild(wrap);
+    });
+    let defaultName = pageTitle ? pageTitle.split(/[|\\-–—·:]/)[0].trim() : "";
+    if (!defaultName && pageUrl) {
+      try {
+        defaultName = new URL(pageUrl).hostname.replace(/^www\\./, "").split(".")[0];
+      } catch {}
+    }
+    saveNameInput.value = (defaultName || "My App").slice(0, 48);
+    setNativeVisible(false);
+    saveModal.classList.add("open");
+    setTimeout(() => saveNameInput.focus(), 60);
+  }
+
+  function closeSaveModal() {
+    saveModal.classList.remove("open");
+    setNativeVisible(true);
+  }
+
+  saveOpenBtn.addEventListener("click", openSaveModal);
+  saveCloseBtn.addEventListener("click", closeSaveModal);
+  saveCancelBtn.addEventListener("click", closeSaveModal);
+  saveModal.addEventListener("click", e => {
+    if (e.target === saveModal) closeSaveModal();
+  });
+
+  saveForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!shots.length) return;
+    saveSubmitBtn.disabled = true;
+    saveSubmitBtn.textContent = "Saving…";
+    try {
+      const hasPwa = saveTypeSelect.value === "PWA";
+      const cat = saveCatSelect.value;
+      const appName = saveNameInput.value.trim() || "My App";
+      const targetUrl = (shots[0] && shots[0].pageUrl) || pageUrl;
+      const rec = {
+        id: "custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        name: appName,
+        url: targetUrl,
+        subtitle: cat + (hasPwa ? " · PWA" : " · Web App"),
+        filterKey: hasPwa ? "PWA" : "SITE",
+        icon: shots[0].url,
+        color: "#01875f",
+        shots: shots.map(s => s.url),
+        createdAt: Date.now(),
+      };
+      await dbPut(rec);
+      const newItem = recordToItem(rec);
+      ITEMS.unshift(newItem);
+      if (typeof render === "function") render();
+      closeSaveModal();
+      closeStudio();
+      if (typeof openDetail === "function") openDetail(newItem);
+      showToast(appName + " saved!");
+    } catch {
+      showToast("Save failed");
+    } finally {
+      saveSubmitBtn.disabled = false;
+      saveSubmitBtn.textContent = "Save App";
+    }
+  });
+
+  // Load saved custom apps on startup
+  dbGetAll().then(rows => {
     if (!Array.isArray(rows) || !rows.length) return;
-    rows.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
-    var existing = new Set(ITEMS.map(function (x) { return x.id; }));
-    rows.forEach(function (rec) {
+    rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const existing = new Set(ITEMS.map(x => x.id));
+    rows.forEach(rec => {
       if (!rec || !rec.id || existing.has(rec.id)) return;
       ITEMS.unshift(recordToItem(rec));
       existing.add(rec.id);
     });
-    if (typeof render === 'function') render();
+    if (typeof render === "function") render();
   });
 
-  // Handle Android hardware back button cleanly inside WebView
+  // Keep native WebView aligned on resize, orientation, and keyboard changes
+  window.addEventListener("resize", () => {
+    lockFullViewportHeight();
+    scheduleBoundsSync();
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", scheduleBoundsSync);
+    window.visualViewport.addEventListener("scroll", scheduleBoundsSync);
+  }
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(scheduleBoundsSync).observe(phoneWrap);
+  }
+
+  // Android hardware back button handling
   function handleBack(ev) {
-    if (overlay.classList.contains('open')) {
+    if (shotModal.classList.contains("open")) {
       if (ev && ev.preventDefault) ev.preventDefault();
-      closeAddModal();
+      closeShotModal();
       return true;
     }
-    var lightbox = document.getElementById('lightbox');
-    if (lightbox && lightbox.classList.contains('open')) {
+    if (saveModal.classList.contains("open")) {
       if (ev && ev.preventDefault) ev.preventDefault();
-      var lbClose = document.getElementById('lightboxClose');
+      closeSaveModal();
+      return true;
+    }
+    if (typeBar.classList.contains("open")) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      typeBar.classList.remove("open");
+      scheduleBoundsSync();
+      return true;
+    }
+    if (view.classList.contains("open")) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      closeStudio();
+      return true;
+    }
+    const lb = document.getElementById("lightbox");
+    if (lb && lb.classList.contains("open")) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const lbClose = document.getElementById("lightboxClose");
       if (lbClose) lbClose.click();
       return true;
     }
-    var detail = document.getElementById('detailView');
-    if (detail && detail.classList.contains('open')) {
+    const dv = document.getElementById("detailView");
+    if (dv && dv.classList.contains("open")) {
       if (ev && ev.preventDefault) ev.preventDefault();
-      var dBack = document.getElementById('detailBackBtn');
+      const dBack = document.getElementById("detailBackBtn");
       if (dBack) dBack.click();
       return true;
     }
     return false;
   }
-  document.addEventListener('backbutton', handleBack, false);
-  window.addEventListener('pageshow', function () {
-    document.body.style.overflow = '';
+
+  document.addEventListener("backbutton", handleBack, false);
+  window.addEventListener("pageshow", () => {
+    document.body.style.overflow = "";
+    scheduleBoundsSync();
   });
-})();
-</script>`;
+  document.addEventListener("keydown", e => {
+    if (shotModal.classList.contains("open")) {
+      if (e.key === "Escape") closeShotModal();
+      if (e.key === "ArrowLeft") openShotModal(previewShotIdx - 1);
+      if (e.key === "ArrowRight") openShotModal(previewShotIdx + 1);
+      return;
+    }
+    if (saveModal.classList.contains("open")) {
+      if (e.key === "Escape") closeSaveModal();
+      return;
+    }
+    if (e.key === "Escape" && view.classList.contains("open")) {
+      closeStudio();
+    }
+  });
+})();`;
 
 const APK_PWA_SCRIPT = `<script>
 window.__STATIC_APK__ = true;
@@ -840,7 +773,6 @@ window.__STATIC_APK__ = true;
     statusBox.style.display = 'none';
   }
 
-  // In APK mode, turn primary button into instant "Open" and add "Open in Browser"
   if (installBtn && openAppBtn) {
     installBtn.style.display = 'none';
     openAppBtn.style.display = 'inline-flex';
@@ -857,7 +789,6 @@ window.__STATIC_APK__ = true;
     }
   }
 
-  // Handle Android hardware back button cleanly
   document.addEventListener('backbutton', function (ev) {
     var lb = document.getElementById('lightbox');
     if (lb && lb.classList.contains('open')) {
@@ -893,15 +824,25 @@ function patchHomeHtml(html) {
   let out = patchViewport(html);
   // Point demo video directly to GitHub release URL (no backend proxy needed)
   out = out.replace(/src="\/api\/video\/demo"/g, `src="${DEMO_VIDEO_URL}"`);
-  // Add APK performance CSS + back button controller
+
+  // Replace ONLY the backend Playwright initStudio() block inside www/index.html
+  // so the exact original #studioView UI connects to our native Android TurboStudio bridge.
+  const marker = '// ============================================================================\n// Interactive URL Screenshot Capture Studio Controller';
+  const startIdx = out.indexOf(marker);
+  const altStartIdx =
+    startIdx >= 0 ? startIdx : out.indexOf('// Interactive URL Screenshot Capture Studio Controller');
+  const scriptEndIdx = out.lastIndexOf('</script>');
+  if (altStartIdx < 0 || scriptEndIdx < altStartIdx) {
+    throw new Error('Could not locate initStudio() block in index.html');
+  }
+  out = out.slice(0, altStartIdx) + NATIVE_STUDIO_CONTROLLER + '\n' + out.slice(scriptEndIdx);
+
   out = out.replace('</head>', `${APK_PERF_CSS}\n</head>`);
-  out = out.replace('</body>', `${APK_HOME_SCRIPT}\n</body>`);
   return out;
 }
 
 function patchPwaHtml(html) {
   let out = patchViewport(html);
-  // Remove service worker registration cleanly (APK serves all assets offline from localhost)
   out = out.replace(
     /navigator\.serviceWorker\.register\([^)]*(?:\([^)]*\)[^)]*)*\)(?:\.catch\(\s*\(\)\s*=>\s*\{\s*\}\s*\))?;?/g,
     '/* service worker disabled in offline APK bundle */'
@@ -928,16 +869,13 @@ async function waitForServer(timeoutMs = 15000) {
 async function main() {
   console.log('Building offline TurboHub APK web bundle...');
 
-  // 1. Clean output directory
   await fs.rm(OUT_DIR, { recursive: true, force: true });
   await fs.mkdir(OUT_DIR, { recursive: true });
 
-  // 2. Copy all images & sites.json directly into www/ for instant offline load
   await fs.cp(IMAGES_SRC, path.join(OUT_DIR, 'assets', 'images'), { recursive: true });
   await fs.mkdir(path.join(OUT_DIR, 'data'), { recursive: true });
   await fs.copyFile(SITES_JSON, path.join(OUT_DIR, 'data', 'sites.json'));
 
-  // 3. Spin up server.js temporarily to snapshot exact rendered pages (zero template duplication)
   const serverProc = spawn(process.execPath, [path.join(ROOT, 'server.js')], {
     env: { ...process.env, PORT: String(BUILD_PORT) },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -951,13 +889,11 @@ async function main() {
   try {
     await waitForServer();
 
-    // 4. Snapshot home page (with window.__INITIAL_SITES__ already inlined!)
     const homeRes = await fetch(`${BASE_URL}/`);
     if (!homeRes.ok) throw new Error(`Failed to fetch /: ${homeRes.status}`);
     const homeHtml = patchHomeHtml(await homeRes.text());
     await fs.writeFile(path.join(OUT_DIR, 'index.html'), homeHtml, 'utf8');
 
-    // 5. Collect all PWA ids (built-in + hasPwa sites in sites.json)
     const sitesRaw = await fs.readFile(SITES_JSON, 'utf8');
     const sites = JSON.parse(sitesRaw);
     const pwaIds = new Set(['p2pchat', 'sheryians']);
@@ -965,7 +901,6 @@ async function main() {
       if (s && s.id && s.hasPwa) pwaIds.add(s.id);
     }
 
-    // 6. Snapshot every /pwa/:id/ page + manifest.webmanifest statically
     let builtCount = 0;
     for (const id of pwaIds) {
       const pageRes = await fetch(`${BASE_URL}/pwa/${encodeURIComponent(id)}/`);
@@ -989,12 +924,11 @@ async function main() {
       builtCount++;
     }
 
-    // Copy offline fallback page (just root index)
     if (!fsSync.existsSync(path.join(OUT_DIR, 'index.html'))) {
       throw new Error('www/index.html was not generated.');
     }
 
-    console.log(`Done! Generated www/ with inlined sites + ${builtCount} static PWA pages.`);
+    console.log(`Done! Generated www/ with inlined sites + exact Studio UI + ${builtCount} static PWA pages.`);
   } catch (err) {
     if (serverLogs) console.error('Server logs:', serverLogs);
     throw err;

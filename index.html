@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="TurboHub — Clean app, PWA, and video hub.">
 <title>TurboHub</title>
+<script>if(new URLSearchParams(location.search).has("open"))document.documentElement.classList.add("is-opening-detail");</script>
+<style>html.is-opening-detail header,html.is-opening-detail main,html.is-opening-detail footer{visibility:hidden!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -379,6 +381,8 @@ main {
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .detail-view.open {
@@ -2199,7 +2203,16 @@ function renderSuggestions(container, currentItem) {
     img.loading = "lazy";
     img.decoding = "async";
     img.setAttribute("referrerpolicy", "no-referrer");
-    img.addEventListener("error", () => iconBox.classList.add("failed"));
+    img.addEventListener("error", () => {
+      const localShot = Array.isArray(other.shots) && other.shots[0] && other.shots[0].src;
+      if (localShot && !img.dataset.usedShotFallback && localShot !== other.icon) {
+        img.dataset.usedShotFallback = "1";
+        iconBox.classList.add("icon-site-shot");
+        img.src = localShot;
+      } else {
+        iconBox.classList.add("failed");
+      }
+    });
 
     const fallback = document.createElement("span");
     fallback.className = "icon-fallback";
@@ -2218,18 +2231,42 @@ function renderSuggestions(container, currentItem) {
   container.appendChild(frag);
 }
 
-function openDetail(item) {
+const detailHistory = [];
+
+function openDetail(item, opts) {
+  const fromBack = Boolean(opts && opts.fromBack);
+  if (!fromBack && item) {
+    const last = detailHistory[detailHistory.length - 1];
+    if (!last || last.id !== item.id) {
+      detailHistory.push(item);
+    }
+  }
   detailVideo.pause();
   detailIconWrap.className = "icon-box" + (item.iconClass ? " " + item.iconClass : "");
+  detailImg.dataset.usedShotFallback = "";
   detailImg.src = item.icon;
   detailImg.alt = item.name;
-  detailImg.onerror = () => detailIconWrap.classList.add("failed");
+  detailImg.onerror = () => {
+    const localShot = Array.isArray(item.shots) && item.shots[0] && item.shots[0].src;
+    if (localShot && !detailImg.dataset.usedShotFallback && localShot !== item.icon) {
+      detailImg.dataset.usedShotFallback = "1";
+      detailIconWrap.classList.add("icon-site-shot");
+      detailImg.src = localShot;
+    } else {
+      detailIconWrap.classList.add("failed");
+    }
+  };
   detailFallback.textContent = item.fallback;
   detailFallback.style.background = item.color;
   detailTitle.textContent = item.name;
   detailSub.textContent = item.subtitle || "";
   detailAction.href = item.url;
   detailAction.textContent = item.actionLabel || "Download";
+  if (item.filterKey === "APK" || item.isVideo || /ZIP/i.test(item.actionLabel || "")) {
+    detailAction.setAttribute("download", "");
+  } else {
+    detailAction.removeAttribute("download");
+  }
 
   if (item.isVideo) {
     detailShotsSection.style.display = "none";
@@ -2245,11 +2282,24 @@ function openDetail(item) {
   renderSuggestions(detailSuggestGrid, item);
   detailView.scrollTop = 0;
   detailView.classList.add("open");
+  document.documentElement.classList.remove("is-opening-detail");
   document.body.style.overflow = "hidden";
 }
 
+function goBackDetail() {
+  if (detailHistory.length > 1) {
+    detailHistory.pop();
+    const prev = detailHistory[detailHistory.length - 1];
+    openDetail(prev, { fromBack: true });
+    return;
+  }
+  closeDetail();
+}
+
 function closeDetail() {
+  detailHistory.length = 0;
   detailView.classList.remove("open");
+  document.documentElement.classList.remove("is-opening-detail");
   detailVideo.pause();
   closeLightbox();
   document.body.style.overflow = "";
@@ -2293,7 +2343,16 @@ function render() {
       img.loading = "lazy";
     }
     img.setAttribute("referrerpolicy", "no-referrer");
-    img.addEventListener("error", () => iconBox.classList.add("failed"));
+    img.addEventListener("error", () => {
+      const localShot = Array.isArray(item.shots) && item.shots[0] && item.shots[0].src;
+      if (localShot && !img.dataset.usedShotFallback && localShot !== item.icon) {
+        img.dataset.usedShotFallback = "1";
+        iconBox.classList.add("icon-site-shot");
+        img.src = localShot;
+      } else {
+        iconBox.classList.add("failed");
+      }
+    });
 
     const fallback = document.createElement("span");
     fallback.className = "icon-fallback";
@@ -2339,7 +2398,7 @@ searchInput.addEventListener("input", e => {
   render();
 });
 
-detailBackBtn.addEventListener("click", closeDetail);
+detailBackBtn.addEventListener("click", goBackDetail);
 
 lightboxPrev.addEventListener("click", e => { e.stopPropagation(); showLightbox(activeShotIdx - 1); });
 lightboxNext.addEventListener("click", e => { e.stopPropagation(); showLightbox(activeShotIdx + 1); });
@@ -2387,7 +2446,11 @@ function mergeSites(list) {
 
 function maybeOpenFromQuery() {
   const openId = new URLSearchParams(window.location.search).get("open");
-  if (!openId || detailView.classList.contains("open")) return;
+  if (!openId) {
+    document.documentElement.classList.remove("is-opening-detail");
+    return;
+  }
+  if (detailView.classList.contains("open")) return;
   const target = ITEMS.find(item => item.id === openId && !item.isPwa);
   if (target) {
     openDetail(target);

@@ -261,9 +261,67 @@ window.__STATIC_APK__ = true;
     });
   });
 
+  // --- Instant in-place SPA navigation for ALL apps (including PWAs) inside the APK ---
+  // Eliminates page reloads & home-screen flashes when tapping any app in "More apps"
+  const BUILTIN_PWA_DATA = {
+    "p2pchat-pwa": {
+      url: "https://p2pchat-lake.vercel.app/",
+      actionLabel: "Open P2PChat",
+      shots: [
+        { type: "img", src: "/assets/images/shots/p2p_qr.jpg", alt: "P2PChat main chats screen" },
+        { type: "img", src: "/assets/images/shots/p2p_6_online.jpg", alt: "P2PChat global users" },
+        { type: "img", src: "/assets/images/shots/p2p_calls.jpg", alt: "P2PChat HD calls screen" },
+        { type: "img", src: "/assets/images/shots/p2p_5_requests.jpg", alt: "P2PChat message requests" },
+        { type: "img", src: "/assets/images/shots/p2p_7_ext.jpg", alt: "P2PChat extension browser" },
+        { type: "img", src: "/assets/images/shots/p2p_4_profile.jpg", alt: "P2PChat create profile" },
+        { type: "img", src: "/assets/images/shots/p2p_settings.jpg", alt: "P2PChat settings screen" },
+        { type: "img", src: "/assets/images/shots/p2p_9_light.jpg", alt: "P2PChat light theme" },
+        { type: "img", src: "/assets/images/shots/p2p_10_selfchat.jpg", alt: "P2PChat self chat notes" },
+      ],
+    },
+    sheryians: {
+      url: "https://sheryians.com/",
+      actionLabel: "Open Sheryians",
+      shots: [
+        { type: "img", src: "/assets/images/shots/sheryians_1.jpg", alt: "Sheryians Coding School home" },
+        { type: "img", src: "/assets/images/shots/sheryians_2.jpg", alt: "Sheryians community & start learning" },
+        { type: "img", src: "/assets/images/shots/sheryians_3.jpg", alt: "Sheryians courses overview" },
+        { type: "img", src: "/assets/images/shots/sheryians_4.jpg", alt: "Sheryians campus events & reviews" },
+        { type: "img", src: "/assets/images/shots/sheryians_5.jpg", alt: "Sheryians YouTube tutorials" },
+        { type: "img", src: "/assets/images/shots/sheryians_6.jpg", alt: "Sheryians live AI cohorts" },
+        { type: "img", src: "/assets/images/shots/sheryians_7.jpg", alt: "Why Sheryians comparison" },
+      ],
+    },
+  };
+
+  function enableInstantSpaMode() {
+    const siteMap = Object.create(null);
+    if (Array.isArray(window.__INITIAL_SITES__)) {
+      for (const s of window.__INITIAL_SITES__) {
+        if (s && s.id) siteMap[s.id] = s;
+      }
+    }
+    for (const item of ITEMS) {
+      if (!item || !item.isPwa) continue;
+      if (BUILTIN_PWA_DATA[item.id]) {
+        item.url = BUILTIN_PWA_DATA[item.id].url;
+        item.actionLabel = BUILTIN_PWA_DATA[item.id].actionLabel;
+        item.shots = BUILTIN_PWA_DATA[item.id].shots;
+        item.isPwa = false;
+      } else if (siteMap[item.id]) {
+        const s = siteMap[item.id];
+        item.url = s.url || item.url;
+        item.actionLabel = "Open " + (item.name || "App");
+        item.isPwa = false;
+      }
+    }
+    if (typeof render === "function") render();
+  }
+  enableInstantSpaMode();
+
   if (typeof window.openDetail === "function") {
     const origOpenDetail = window.openDetail;
-    window.openDetail = function (item) {
+    window.openDetail = function (item, opts) {
       if (item && item.isCustom) {
         activeCustomId = item.id;
         delBtn.style.display = "inline-flex";
@@ -271,7 +329,7 @@ window.__STATIC_APK__ = true;
         activeCustomId = null;
         delBtn.style.display = "none";
       }
-      return origOpenDetail(item);
+      return origOpenDetail(item, opts);
     };
   }
 
@@ -731,8 +789,12 @@ window.__STATIC_APK__ = true;
     const dv = document.getElementById("detailView");
     if (dv && dv.classList.contains("open")) {
       if (ev && ev.preventDefault) ev.preventDefault();
-      const dBack = document.getElementById("detailBackBtn");
-      if (dBack) dBack.click();
+      if (typeof goBackDetail === "function") {
+        goBackDetail();
+      } else {
+        const dBack = document.getElementById("detailBackBtn");
+        if (dBack) dBack.click();
+      }
       return true;
     }
     return false;

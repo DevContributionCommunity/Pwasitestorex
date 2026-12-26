@@ -47,6 +47,14 @@ if (fs.existsSync(manifestPath)) {
     );
   }
 
+  // Route Android 13-16 swipe-back gestures cleanly through OnBackPressedDispatcher
+  if (!manifest.includes('android:enableOnBackInvokedCallback=')) {
+    manifest = manifest.replace(
+      '<application',
+      '<application\n        android:enableOnBackInvokedCallback="false"'
+    );
+  }
+
   fs.writeFileSync(manifestPath, manifest, 'utf8');
   console.log('Patched AndroidManifest.xml (hardwareAccelerated + largeHeap + INTERNET).');
 } else {
@@ -83,6 +91,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import androidx.activity.OnBackPressedCallback;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
@@ -136,6 +145,36 @@ public class MainActivity extends BridgeActivity {
             // Expose native live browser + screenshot studio bridge for the APK Add flow
             webView.addJavascriptInterface(new TurboStudioBridge(), "TurboStudio");
         }
+
+        // Handle Android swipe-back gesture & hardware back button step-by-step
+        // instead of closing the entire app immediately.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                final WebView mainWv = bridge != null ? bridge.getWebView() : null;
+                if (mainWv == null) {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                    setEnabled(true);
+                    return;
+                }
+                mainWv.evaluateJavascript(
+                    "(function(){try{return typeof window.__handleTurboBack==='function'?Boolean(window.__handleTurboBack()):null;}catch(e){return null;}})();",
+                    value -> {
+                        if ("true".equals(value)) {
+                            return;
+                        }
+                        if ("null".equals(value) && mainWv.canGoBack()) {
+                            mainWv.goBack();
+                            return;
+                        }
+                        setEnabled(false);
+                        getOnBackPressedDispatcher().onBackPressed();
+                        setEnabled(true);
+                    }
+                );
+            }
+        });
     }
 
     @Override

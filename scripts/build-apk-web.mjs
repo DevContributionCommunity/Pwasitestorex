@@ -776,7 +776,11 @@ window.__STATIC_APK__ = true;
     }
     if (view.classList.contains("open")) {
       if (ev && ev.preventDefault) ev.preventDefault();
-      closeStudio();
+      if (hasNative() && canGoBack && typeof window.TurboStudio.goBack === "function") {
+        window.TurboStudio.goBack();
+      } else {
+        closeStudio();
+      }
       return true;
     }
     const lb = document.getElementById("lightbox");
@@ -799,6 +803,10 @@ window.__STATIC_APK__ = true;
     }
     return false;
   }
+
+  // Called synchronously by Android MainActivity OnBackPressedCallback on every
+  // swipe-from-edge back gesture and 3-button back tap.
+  window.__handleTurboBack = handleBack;
 
   document.addEventListener("backbutton", handleBack, false);
   window.addEventListener("pageshow", () => {
